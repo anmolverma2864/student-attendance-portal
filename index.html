@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Attendance Portal</title>
+<style>
+body{font-family:Arial;max-width:700px;margin:40px auto;padding:20px}
+input,button{padding:10px;margin:5px}
+#dash{display:none}
+</style>
+</head>
+<body>
+<h1>Student Attendance Portal</h1>
+<div id="login">
+<input id="u" placeholder="Username">
+<input id="p" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p>Demo student/student: student / 123456<br>Admin: admin / admin123</p>
+</div>
+<div id="dash">
+<h2>Dashboard</h2>
+<button onclick="mark()">Mark Attendance</button>
+<p id="msg"></p>
+</div>
+<script>
+async function login(){
+ let r=await fetch('/api/login',{
+ method:'POST',
+ headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({username:u.value,password:p.value})
+ });
+ if(r.ok){
+   login.style.display='none';
+   dash.style.display='block';
+ }else alert('Login failed');
+}
+async function mark(){
+ await fetch('/api/attendance',{
+ method:'POST',
+ headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({name:'Student'})
+ });
+ msg.innerText='Attendance submitted for admin verification.';
+}
+</script>
+</body>
+</html>
